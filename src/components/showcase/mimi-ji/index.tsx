@@ -58,18 +58,19 @@ export interface MimiJiProps {
   storageKey?: string
   /** Follow the host's color-scheme instead of the standalone preference. */
   inheritTheme?: boolean
-  /** Folder containing sun, play, lunch, purr and home.jpg (with a final slash). */
-  photoBase?: string
+  /** Folder URL (trailing slash) or bundled image URLs keyed by filename. */
+  photoBase?: string | Record<string, string>
   initialData?: Journal
 }
 
 const defaultTags = ['日常', '睡姿', '干饭', '卖萌', '拆家', '第一次']
 const defaultPhotos = 'https://sylvie279920-design.github.io/yu-ui-showroom/mimi-ji/'
-const PhotoBase = createContext(defaultPhotos)
+const PhotoBase = createContext<NonNullable<MimiJiProps['photoBase']>>(defaultPhotos)
 
 function usePhoto(file: string) {
   const base = useContext(PhotoBase)
-  return file && !file.includes(':') ? base + file : file
+  if (!file || file.includes(':')) return file
+  return typeof base === 'string' ? base + file : base[file] ?? file
 }
 
 const two = (n: number) => String(n).padStart(2, '0')
@@ -301,7 +302,7 @@ function Calendar({ entries, today, selected, choose }: {
   const m = month.getMonth()
   const count = new Date(y, m + 1, 0).getDate()
   const prefix = localDate(month).slice(0, 8)
-  const oldest = entries.toSorted(newest).at(-1)?.date.slice(0, 7) ?? today.slice(0, 7)
+  const oldest = entries.reduce((first, e) => e.date < first ? e.date : first, today).slice(0, 7)
   return (
     <>
       <div className="mb-4 flex items-center justify-between">
@@ -415,7 +416,7 @@ function Albums({ milestones, onEdit, onPhoto }: {
 }) {
   return (
     <div className="mi-albums">
-      {milestones.toSorted(newest).map(item => (
+      {[...milestones].sort(newest).map(item => (
         <article className="min-w-0" key={item.id}>
           {item.photo ? (
             <button className="mi-photo" aria-label={'查看' + item.title}
@@ -481,11 +482,11 @@ function HealthView({ weights, memos, onWeight, onMemo, onToggle }: {
 }) {
   const gradient = useId()
   const [historyOpen, setHistoryOpen] = useState(false)
-  const history = weights.toSorted(newest)
+  const history = [...weights].sort(newest)
   const [latest, previous] = history
   const delta = previous ? Number((latest.kg - previous.kg).toFixed(3)) : 0
-  const points = history.toReversed().map(({ date, kg }) => ({ day: Date.parse(date), kg }))
-  const reminders = memos.toSorted((a, b) =>
+  const points = history.map(({ date, kg }) => ({ day: Date.parse(date), kg })).reverse()
+  const reminders = [...memos].sort((a, b) =>
     a.done !== b.done ? Number(a.done) - Number(b.done)
       : a.done ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date),
   )
@@ -949,7 +950,7 @@ const styles = `
 .mi-app svg.lucide { stroke-width: 1.5; flex-shrink: 0 }
 .mi-app ::selection { background: #d49a7940 }
 .mi-scroll {
-  height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
+  height: 100%; overflow: auto; overscroll-behavior: var(--mi-overscroll, contain); scrollbar-width: none;
   padding: calc(24px + env(safe-area-inset-top, 0px)) var(--mi-gutter) calc(var(--mi-bottom) + 84px);
 }
 .mi-scroll::-webkit-scrollbar, .mi-tabs::-webkit-scrollbar { display: none }

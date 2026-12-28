@@ -10,7 +10,9 @@
 
 ## 咪咪记
 
-[打开移动应用](https://sylvie279920-design.github.io/yu-ui-showroom/mimi-ji/) · [查看组件和源码](https://sylvie279920-design.github.io/yu-ui-showroom/#mimi-ji)
+[打开移动应用](https://sylvie279920-design.github.io/yu-ui-showroom/mimi-ji/) · [查看组件和源码](https://sylvie279920-design.github.io/yu-ui-showroom/#mimi-ji) · [打开单文件版](https://sylvie279920-design.github.io/yu-ui-showroom/mimi-ji/offline.html)
+
+**离线预览**可在样板间点击「下载离线版」，然后用浏览器打开下载的 HTML。运行 `npm run build` 也会生成 `dist/mimi-ji/offline.html`，内含程序、样式和示例照片，可单独复制使用。构建后也可直接双击项目中的 `mimi-ji/index.html`，它会读取同目录的 `preview.js`。离线文件与线上站点的本地记录相互独立。
 
 运行 `npm run dev` 后访问 [本地独立页面](http://localhost:5173/mimi-ji/)。首页可写图文日记，按标签、日历或搜索筛选。健康记录里展开「体重历史」可修改当天称重。点里程碑照片查看大图，点标题编辑。
 
