@@ -1,6 +1,7 @@
 import { lazy, type ComponentType } from 'react'
 import {
   BadgeCheck,
+  BookOpen,
   Heart,
   Layers2,
   MousePointerClick,
@@ -14,6 +15,7 @@ import particleButtonSource from './components/showcase/particle-button/index.ts
 import animatedBadgeSource from './components/showcase/animated-badge/index.tsx?raw'
 import toolbarExpandableSource from './components/showcase/toolbar-expandable/index.tsx?raw'
 import toolbarDynamicSource from './components/showcase/toolbar-dynamic/index.tsx?raw'
+import mimiJiSource from './components/showcase/mimi-ji/index.tsx?raw'
 
 export interface ShowcaseItem {
   id: string
@@ -103,5 +105,16 @@ export const registry: ShowcaseItem[] = [
     Icon: Sparkles,
     Component: lazy(() => import('./components/showcase/toolbar-dynamic/demo')),
     source: toolbarDynamicSource,
+  },
+  {
+    id: 'mimi-ji',
+    name: '咪咪记',
+    aliases: ['小猫成长日记', 'Mimi Journal', '猫咪档案', '体重曲线'],
+    category: '移动应用',
+    tags: ['成长日记', '相册', '本地存储'],
+    notes: '为小猫写日记，记录体重、健康事项和里程碑。数据保存在当前浏览器。复用需 Tailwind CSS、Lucide 和 Recharts。',
+    Icon: BookOpen,
+    Component: lazy(() => import('./components/showcase/mimi-ji/demo')),
+    source: mimiJiSource,
   },
 ]

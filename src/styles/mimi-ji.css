@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+body {
+  margin: 0;
+  background-color: light-dark(#efede9, #1d1c1b);
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(.mi-app[data-dark="true"]) {
+  color-scheme: dark;
+}

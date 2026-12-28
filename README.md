@@ -8,6 +8,16 @@
 
 每次推送到 `main` 都会触发 [GitHub Actions 工作流](.github/workflows/pages.yml)。工作流根据 Pages 的站点路径构建项目，构建成功后仅发布 `dist/`。需要重新发布时，可在工作流页面选择 `Run workflow` 并指定 `main` 分支。
 
+## 咪咪记
+
+[打开移动应用](https://sylvie279920-design.github.io/yu-ui-showroom/mimi-ji/) · [查看组件和源码](https://sylvie279920-design.github.io/yu-ui-showroom/#mimi-ji)
+
+运行 `npm run dev` 后访问 [本地独立页面](http://localhost:5173/mimi-ji/)。首页可写图文日记，按标签、日历或搜索筛选。健康记录里展开「体重历史」可修改当天称重。点里程碑照片查看大图，点标题编辑。
+
+首次打开会生成橘猫年糕的示例记录。独立页面和样板间在同一浏览器、同一来源下共享 `localStorage` 中的 `mimi-ji.journal.v1`。上传照片在浏览器内压缩，数据不会上传。清除网站数据会删除记录，存储空间不足时请先保留原图和草稿。
+
+复制 [咪咪记组件](src/components/showcase/mimi-ji/index.tsx) 到其他 React 项目需 Tailwind CSS 4、`lucide-react` 和 `recharts`。可选引入 `@fontsource/noto-serif-sc/500.css`。默认示例图来自项目静态站点，也可以复制 [示例照片](public/mimi-ji/) 并通过 `photoBase` 指定以斜杠结尾的目录地址。
+
 ## 本地预览
 
 项目已安装依赖时，直接运行 `npm run dev`。首次在另一台机器上使用时，先运行 `npm ci`。本项目使用的 Vite 版本支持 Node.js 20.19+（20.x）或 22.12 及以上。
