@@ -1,0 +1,107 @@
+import { lazy, type ComponentType } from 'react'
+import {
+  BadgeCheck,
+  Heart,
+  Layers2,
+  MousePointerClick,
+  PanelsTopLeft,
+  Sparkles,
+  type LucideIcon,
+} from 'lucide-react'
+import glowCardSource from './components/showcase/glow-card/index.tsx?raw'
+import magneticButtonSource from './components/showcase/magnetic-button/index.tsx?raw'
+import particleButtonSource from './components/showcase/particle-button/index.tsx?raw'
+import animatedBadgeSource from './components/showcase/animated-badge/index.tsx?raw'
+import toolbarExpandableSource from './components/showcase/toolbar-expandable/index.tsx?raw'
+import toolbarDynamicSource from './components/showcase/toolbar-dynamic/index.tsx?raw'
+
+export interface ShowcaseItem {
+  id: string
+  name: string
+  category: string
+  aliases?: string[]
+  tags: string[]
+  notes: string
+  Icon?: LucideIcon
+  Component: ComponentType
+  source: string
+}
+
+export const registry: ShowcaseItem[] = [
+  {
+    id: 'glow-card',
+    name: 'Glow Card',
+    aliases: ['微光卡片', '玻璃卡片', 'glassmorphism'],
+    category: '卡片',
+    tags: ['玻璃拟态', '悬停交互'],
+    notes: '边缘微光跟随指针，点击箭头切换卡片配色。',
+    Icon: Layers2,
+    Component: lazy(() => import('./components/showcase/glow-card/demo')),
+    source: glowCardSource,
+  },
+  {
+    id: 'magnetic-button',
+    name: 'Magnetic Button',
+    aliases: ['磁吸按钮', '弹簧按钮', 'spring'],
+    category: '按钮',
+    tags: ['磁吸效果', '弹簧动效'],
+    notes: '按钮会吸向指针，按下再松开便会轻轻回弹。',
+    Icon: MousePointerClick,
+    Component: lazy(() => import('./components/showcase/magnetic-button/demo')),
+    source: magneticButtonSource,
+  },
+  {
+    id: 'particle-button',
+    name: 'Particle Button',
+    aliases: ['粒子点赞按钮', '喜欢', '爱心按钮', 'like button', 'particles'],
+    category: '按钮',
+    tags: ['粒子动效', '点赞反馈'],
+    notes: '点击点赞，爱心回弹，粒子向上散开。再次点击可取消点赞。',
+    Icon: Heart,
+    Component: lazy(() => import('./components/showcase/particle-button/demo')),
+    source: particleButtonSource,
+  },
+  {
+    id: 'animated-badge',
+    name: 'Animated Badge',
+    aliases: ['动画徽章', '动态徽章', '状态标签', 'status badge', 'animated badge'],
+    category: '徽章',
+    tags: ['状态切换', '呼吸动效'],
+    notes: '徽章会在六种状态间轮播。点击圆点或用左右方向键选择状态，点击播放可继续轮播。',
+    Icon: BadgeCheck,
+    Component: lazy(() => import('./components/showcase/animated-badge/demo')),
+    source: animatedBadgeSource,
+  },
+  {
+    id: 'toolbar-expandable',
+    name: 'Toolbar Expandable',
+    aliases: ['可展开工具栏', '伸缩工具栏', '展开式工具栏', 'expandable toolbar', '图标编辑器'],
+    category: '工具栏',
+    tags: ['动态高度', '弹簧动效'],
+    notes: '点击图标向上展开面板，调整图案和配色后可导出 SVG。再次点击或按 Esc 收起。',
+    Icon: PanelsTopLeft,
+    Component: lazy(() => import('./components/showcase/toolbar-expandable/demo')),
+    source: toolbarExpandableSource,
+  },
+  {
+    id: 'toolbar-dynamic',
+    name: 'Toolbar Dynamic',
+    aliases: [
+      '动态工具栏',
+      '粒子工具栏',
+      '动态宽度',
+      '动态徽章',
+      'animated badge',
+      'dynamic toolbar',
+      'particles',
+      '点赞',
+      '收藏',
+    ],
+    category: '工具栏',
+    tags: ['状态徽章', '粒子动效'],
+    notes: '点击徽章或用方向键切换状态，选中后暂停轮播。下方可切换到粒子工具栏。',
+    Icon: Sparkles,
+    Component: lazy(() => import('./components/showcase/toolbar-dynamic/demo')),
+    source: toolbarDynamicSource,
+  },
+]
