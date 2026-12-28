@@ -2,6 +2,12 @@
 
 个人 UI 组件样板间。使用 React、TypeScript、Vite、Tailwind CSS、lucide-react 和 framer-motion。开发前先读 [AGENTS.md](./AGENTS.md)。
 
+## 线上预览
+
+[打开样板间](https://sylvie279920-design.github.io/yu-ui-showroom/) · [查看部署记录](https://github.com/sylvie279920-design/yu-ui-showroom/actions/workflows/pages.yml)
+
+每次推送到 `main` 都会触发 [GitHub Actions 工作流](.github/workflows/pages.yml)。工作流根据 Pages 的站点路径构建项目，构建成功后仅发布 `dist/`。需要重新发布时，可在工作流页面选择 `Run workflow` 并指定 `main` 分支。
+
 ## 本地预览
 
 项目已安装依赖时，直接运行 `npm run dev`。首次在另一台机器上使用时，先运行 `npm ci`。本项目使用的 Vite 版本支持 Node.js 20.19+（20.x）或 22.12 及以上。

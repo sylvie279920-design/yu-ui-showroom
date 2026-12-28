@@ -29,7 +29,7 @@ export default function Sidebar({ currentId, searchRef, onSelect, onHelp, mobile
   return (
     <div className="flex h-full flex-col bg-sidebar">
       <div className="flex h-17 shrink-0 items-center gap-2.5 px-6">
-        <img src="/favicon.svg" alt="" width="31" height="31" />
+        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="31" height="31" />
         <span className="text-[1.18rem] font-semibold tracking-[-0.035em]">UI Showroom</span>
         {mobile && (
           <button className="icon-button ml-auto" aria-label="关闭侧边栏" onClick={onSelect}>

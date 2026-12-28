@@ -71,7 +71,7 @@ export default function Header({
           <span className="truncate font-medium text-ink">{item.name}</span>
         </div>
         <div className="flex items-center gap-2 md:hidden">
-          <img alt="" src="/favicon.svg" className="size-6" />
+          <img alt="" src={`${import.meta.env.BASE_URL}favicon.svg`} className="size-6" />
           <span className="text-base font-semibold tracking-tight max-[400px]:hidden">UI Showroom</span>
         </div>
       </div>
