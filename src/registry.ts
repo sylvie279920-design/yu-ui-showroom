@@ -3,10 +3,12 @@ import {
   BadgeCheck,
   BookOpen,
   Heart,
+  Image as ImageIcon,
   Layers2,
   MousePointerClick,
   PanelsTopLeft,
   Sparkles,
+  Type,
   Waypoints,
   type LucideIcon,
 } from 'lucide-react'
@@ -17,6 +19,8 @@ import animatedBadgeSource from './components/showcase/animated-badge/index.tsx?
 import toolbarExpandableSource from './components/showcase/toolbar-expandable/index.tsx?raw'
 import toolbarDynamicSource from './components/showcase/toolbar-dynamic/index.tsx?raw'
 import animatedBeamSource from './components/showcase/animated-beam/index.tsx?raw'
+import pixelImageSource from './components/showcase/pixel-image/index.tsx?raw'
+import textShimmerSource from './components/showcase/text-shimmer/index.tsx?raw'
 import mimiJiSource from './components/showcase/mimi-ji/index.tsx?raw'
 
 export interface ShowcaseItem {
@@ -118,6 +122,28 @@ export const registry: ShowcaseItem[] = [
     Icon: Waypoints,
     Component: lazy(() => import('./components/showcase/animated-beam/demo')),
     source: animatedBeamSource,
+  },
+  {
+    id: 'pixel-image',
+    name: 'Pixel Image',
+    aliases: ['像素图片', '像素图像', '方格显现', '马赛克', '图片动效', 'Magic UI'],
+    category: '动效',
+    tags: ['像素显现', '灰度转彩色'],
+    notes: '切换方格密度或灰度过渡，点击重播看图片逐格显现。可选本地图片，仅在浏览器中预览。',
+    Icon: ImageIcon,
+    Component: lazy(() => import('./components/showcase/pixel-image/demo')),
+    source: pixelImageSource,
+  },
+  {
+    id: 'text-shimmer',
+    name: 'Text Shimmer',
+    aliases: ['文字扫光', '文字流光', '闪光文字', '文字动效', '加载提示', 'Motion Primitives'],
+    category: '动效',
+    tags: ['文字扫光', '渐变高光'],
+    notes: '点击文字可编辑内容。切换配色、拖动滑块调节光带宽度，或点击倍速改变扫光节奏。',
+    Icon: Type,
+    Component: lazy(() => import('./components/showcase/text-shimmer/demo')),
+    source: textShimmerSource,
   },
   {
     id: 'mimi-ji',
