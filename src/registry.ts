@@ -7,6 +7,7 @@ import {
   MousePointerClick,
   PanelsTopLeft,
   Sparkles,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 import glowCardSource from './components/showcase/glow-card/index.tsx?raw'
@@ -15,6 +16,7 @@ import particleButtonSource from './components/showcase/particle-button/index.ts
 import animatedBadgeSource from './components/showcase/animated-badge/index.tsx?raw'
 import toolbarExpandableSource from './components/showcase/toolbar-expandable/index.tsx?raw'
 import toolbarDynamicSource from './components/showcase/toolbar-dynamic/index.tsx?raw'
+import animatedBeamSource from './components/showcase/animated-beam/index.tsx?raw'
 import mimiJiSource from './components/showcase/mimi-ji/index.tsx?raw'
 
 export interface ShowcaseItem {
@@ -105,6 +107,17 @@ export const registry: ShowcaseItem[] = [
     Icon: Sparkles,
     Component: lazy(() => import('./components/showcase/toolbar-dynamic/demo')),
     source: toolbarDynamicSource,
+  },
+  {
+    id: 'animated-beam',
+    name: 'Animated Beam',
+    aliases: ['动画光束', '流光连线', '光线连接', '数据流', 'Magic UI'],
+    category: '动效',
+    tags: ['渐变光束', '节点连线'],
+    notes: '切换汇聚、分流、单向或双向，观察光束沿连线流动。可随时暂停和继续。',
+    Icon: Waypoints,
+    Component: lazy(() => import('./components/showcase/animated-beam/demo')),
+    source: animatedBeamSource,
   },
   {
     id: 'mimi-ji',
